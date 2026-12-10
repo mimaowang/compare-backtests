@@ -65,6 +65,10 @@ The sample also sets aside `crowded` for a position-concentration failure and ke
 
 ## How it decides
 
+![Workflow: compare completed revisions and blends against the original target, or use daily P&L to choose the next pair to test.](docs/figures/workflow.en.svg)
+
+The dashed arrow is a proposed test. Run A+B in your own backtester before comparing it with A and B.
+
 **For passing versions:** compare at least **126 common dates** of daily P&L from comparable runs. At a correlation of **+0.70 or higher**, prefer the higher Sharpe (return relative to volatility). If the two versions can't be ranked on common evidence, keep both and show the measured similarity. At **−0.70 or lower**, label the relationship as inverse and keep both. Only a direct match counts: A tracking B and B tracking C is no reason to merge A and C. See the [tie rules and window requirements](docs/input.md#daily-pl-optional).
 
 **For a joint trial:** at least one leg must fail only on Sharpe, Fitness or turnover. Both legs need positive returns and positive Sharpe, different economic mechanisms, and a reason for needing the role the other provides. Supply these reasons before looking at the pair. The tool proposes a trial only if measured **|r| < 0.70**. A matching blend already recorded in `experiments` won't be proposed again. If you only have a log of tried pairs, use `tried_pairs`.

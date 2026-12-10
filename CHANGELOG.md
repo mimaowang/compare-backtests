@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased
+
+- Both READMEs now illustrate the difference between a measured result and a proposed joint test. To redraw the diagrams, run `python docs/figures/draw_workflow.py`. The CLI and its decisions are unchanged.
+
 ## 0.3.0 — Compare Backtests
 
 First public-facing name. The distribution and command are `compare-backtests`;
