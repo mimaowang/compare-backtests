@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compare-backtests"
+version = "0.3.0"
+description = "Compare backtest revisions and blends against their original goals"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+compare-backtests = "compare_backtests.__main__:main"
+
+[tool.setuptools]
+packages = ["compare_backtests"]

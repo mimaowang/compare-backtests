@@ -1,0 +1,34 @@
+{
+  "evaluation": {"panel": "IS", "start": "2021-01-04", "end": "2023-12-29", "costs": "net-demo-v1"},
+  "known_families": ["port_queues", "contract_rolls", "order_delays"],
+  "candidates": [
+    {"id": "harbor", "family": "port_queues", "cohort": "US-demo/D1/broad", "status": "fail",
+     "sharpe": 1.58, "fitness": 1.20, "returns": 0.103, "turnover": 0.18, "drawdown": 0.10,
+     "failed_checks": ["low_sub_universe_sharpe"],
+     "gates": {"LOW_SUB_UNIVERSE_SHARPE": {"value": 0.88, "limit": 0.95, "result": "fail"}}},
+    {"id": "harbor-short", "family": "port_queues", "cohort": "US-demo/D1/broad", "status": "fail",
+     "sharpe": 1.82, "fitness": 1.32, "returns": 0.111, "turnover": 0.21, "drawdown": 0.12,
+     "failed_checks": ["low_sub_universe_sharpe"],
+     "gates": {"LOW_SUB_UNIVERSE_SHARPE": {"value": 0.88, "limit": 1.02, "result": "fail"}}},
+    {"id": "spark", "family": "order_delays", "cohort": "US-demo/D1/broad", "status": "fail",
+     "sharpe": 1.31, "fitness": 0.90, "returns": 0.110, "turnover": 0.235, "drawdown": 0.115,
+     "failed_checks": ["fitness"]},
+    {"id": "birch", "family": "contract_rolls", "cohort": "US-demo/D1/broad", "status": "fail",
+     "sharpe": 1.21, "fitness": 0.87, "returns": 0.085, "turnover": 0.165, "drawdown": 0.080,
+     "failed_checks": ["sharpe", "fitness"]},
+    {"id": "birch-v2", "family": "contract_rolls", "cohort": "US-demo/D1/broad", "status": "pass",
+     "sharpe": 1.36, "fitness": 1.08, "returns": 0.094, "turnover": 0.150, "drawdown": 0.075},
+    {"id": "spark-birch", "family": "order_delay_and_roll", "cohort": "US-demo/D1/broad", "status": "pass",
+     "sharpe": 1.50, "fitness": 1.12, "returns": 0.100, "turnover": 0.180, "drawdown": 0.085},
+    {"id": "jetty", "family": "freight_bookings", "cohort": "US-demo/D1/broad", "status": "pass",
+     "sharpe": 1.49, "fitness": 1.13, "returns": 0.098, "turnover": 0.170, "drawdown": 0.087}
+  ],
+  "experiments": [
+    {"result": "harbor-short", "controls": ["harbor"], "goal": {"check": "LOW_SUB_UNIVERSE_SHARPE", "prefer": "higher"},
+     "change": "Use a shorter observation window to try to repair the small-universe check."},
+    {"result": "spark-birch", "controls": ["spark", "birch"], "goal": {"metric": "fitness"},
+     "change": "Test the early signal and the slower signal together at equal starting weights."},
+    {"result": "birch-v2", "controls": ["birch"], "goal": {"metric": "fitness"},
+     "change": "Refresh the slow signal only when its input changes."}
+  ]
+}

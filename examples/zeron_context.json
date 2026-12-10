@@ -1,0 +1,37 @@
+{
+  "period": "demo-2024",
+  "required_checks": [
+    "LOW_SHARPE",
+    "LOW_FITNESS",
+    "LOW_TURNOVER",
+    "HIGH_TURNOVER",
+    "CONCENTRATED_WEIGHT",
+    "LOW_SUB_UNIVERSE_SHARPE",
+    "SELF_CORRELATION",
+    "PROD_CORRELATION"
+  ],
+  "families": {
+    "order_cancellations": {
+      "role": "early_warning",
+      "seeks": [
+        "slow_anchor"
+      ],
+      "rationale": "Order cancellations flag demand changes quickly; a slow anchor could curb trading between updates."
+    },
+    "lease_rollover": {
+      "role": "slow_anchor",
+      "seeks": [
+        "early_warning"
+      ],
+      "rationale": "Lease renewals move slowly; an early warning could catch demand changes before leases reset."
+    },
+    "auction_pressure": {
+      "role": "early_warning",
+      "seeks": [
+        "slow_anchor"
+      ],
+      "rationale": "Opening imbalances react quickly but can concentrate the position in one name."
+    }
+  },
+  "tried_pairs": []
+}

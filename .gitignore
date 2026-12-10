@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.env
+.env.*
+local-data/
+.alpha_pipeline/
+results.jsonl
+submissions.jsonl
+/daily_pnl.csv
+/docs/research/

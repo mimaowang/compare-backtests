@@ -1,0 +1,97 @@
+{
+  "candidates": [
+    {
+      "id": "ridge",
+      "family": "underwriting_cycle",
+      "cohort": "EQUITY/USA/TOP3000/D1/demo-2024",
+      "status": "pass",
+      "sharpe": 1.6,
+      "fitness": 1.14,
+      "returns": 0.082,
+      "failed_checks": []
+    },
+    {
+      "id": "ridge-copy",
+      "family": "underwriting_cycle",
+      "cohort": "EQUITY/USA/TOP3000/D1/demo-2024",
+      "status": "pass",
+      "sharpe": 1.48,
+      "fitness": 1.06,
+      "returns": 0.076,
+      "failed_checks": []
+    },
+    {
+      "id": "mist",
+      "family": "inventory_cycle",
+      "cohort": "EQUITY/USA/TOP3000/D1/demo-2024",
+      "status": "pass",
+      "sharpe": 1.36,
+      "fitness": 1.02,
+      "returns": 0.065,
+      "failed_checks": []
+    },
+    {
+      "id": "drift",
+      "family": "lease_rollover",
+      "cohort": "EQUITY/USA/TOP3000/D1/demo-2024",
+      "status": "fail",
+      "sharpe": 0.92,
+      "fitness": 0.64,
+      "returns": 0.041,
+      "failed_checks": [
+        "fitness",
+        "sharpe"
+      ],
+      "role": "slow_anchor",
+      "seeks": [
+        "early_warning"
+      ],
+      "rationale": "Lease renewals move slowly; an early warning could catch demand changes before leases reset."
+    },
+    {
+      "id": "pulse",
+      "family": "order_cancellations",
+      "cohort": "EQUITY/USA/TOP3000/D1/demo-2024",
+      "status": "fail",
+      "sharpe": 1.29,
+      "fitness": 1.03,
+      "returns": 0.067,
+      "failed_checks": [
+        "turnover"
+      ],
+      "role": "early_warning",
+      "seeks": [
+        "slow_anchor"
+      ],
+      "rationale": "Order cancellations flag demand changes quickly; a slow anchor could curb trading between updates."
+    },
+    {
+      "id": "waiting",
+      "family": "credit_spreads",
+      "cohort": "EQUITY/USA/TOP3000/D1/demo-2024",
+      "status": "pending",
+      "sharpe": 1.51,
+      "fitness": 1.1,
+      "returns": 0.073,
+      "failed_checks": []
+    },
+    {
+      "id": "crowded",
+      "family": "auction_pressure",
+      "cohort": "EQUITY/USA/TOP3000/D1/demo-2024",
+      "status": "fail",
+      "sharpe": 1.54,
+      "fitness": 1.13,
+      "returns": 0.085,
+      "failed_checks": [
+        "concentrated_weight"
+      ],
+      "role": "early_warning",
+      "seeks": [
+        "slow_anchor"
+      ],
+      "rationale": "Opening imbalances react quickly but can concentrate the position in one name."
+    }
+  ],
+  "tried_pairs": []
+}
